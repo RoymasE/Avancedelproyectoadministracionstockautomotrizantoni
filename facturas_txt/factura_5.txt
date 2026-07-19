@@ -1,28 +1,50 @@
 ========================================
+     AIRES ACONDICIONADOS AUTOMOTRIZ
+              ANTONI PERU
+           Lima, Peru - RUC: XXXXXXXXXX
+    Tel: XXX-XXXX | automotrizantoni@gmail.com
+========================================
             FACTURA DE VENTA
 ========================================
-Codigo Factura: 5
-Fecha: 25/06/2026
-Estado: Activo
+Codigo Factura : 5
+Fecha          : 18/07/2026
+Estado         : 1
 
-DATOS DEL CLIENTE
-Nombre: Juan
-Apellido: Pérez
-DNI: 12345678
-Telefono: 999999999
+========================================
+           DATOS DEL CLIENTE
+========================================
+ID Cliente     : CLI002
+Nombre         : Ana Torres
 
-DETALLE DE LA VENTA
-Codigo Venta: 3
-Cantidad: 1
-Subtotal: S/ 141.6
-IGV: S/ 1.18
-Total: S/ 142.78
+========================================
+          DATOS DEL SECRETARIO
+========================================
+ID Secretario  : 1
+Nombre         : Anthony
+Apellido       : Ramirez
+Cedula         : 1234567890
 
-PRODUCTO
-Codigo Producto: 3
-Nombre: Producto
-Marca: Marca
-Precio: S/ 141.6
+========================================
+          DETALLE DE LA VENTA
+========================================
+Codigo Venta   : 5
+Cantidad       : 1
+Subtotal       : S/ 15.0
+IGV (18%)      : S/ 1.18
+TOTAL          : S/ 17.7
 
-Gracias por su compra
+========================================
+              PRODUCTO
+========================================
+Codigo Producto: 2
+Nombre         : Filtro de Aire
+Precio Unitario: S/ 15.0
+Estado         : 1
+
+========================================
+  Gracias por su compra en AUTOMOTRIZ
+            ANTONI PERU
+  'Calidad y confianza en cada servicio'
+  Lima, Peru | automotrizantoni@gmail.com
+  Atendido por: Anthony Ramirez
 ========================================

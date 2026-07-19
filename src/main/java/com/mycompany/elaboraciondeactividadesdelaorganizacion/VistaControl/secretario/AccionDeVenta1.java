@@ -16,6 +16,8 @@ import com.mycompany.elaboraciondeactividadesdelaorganizacion.Modelo.dto.dtofact
 import com.mycompany.elaboraciondeactividadesdelaorganizacion.Modelo.dto.dtoproducto;
 import com.mycompany.elaboraciondeactividadesdelaorganizacion.Modelo.dto.dtosecretario;
 import com.mycompany.elaboraciondeactividadesdelaorganizacion.Modelo.dto.dtoventa;
+import com.mycompany.elaboraciondeactividadesdelaorganizacion.Modelo.exception.ExceptionUnNumero;
+import com.mycompany.elaboraciondeactividadesdelaorganizacion.Modelo.exception.ExepcionDeNumerosConcreto;
 import com.mycompany.elaboraciondeactividadesdelaorganizacion.Modelo.model.factura;
 import com.mycompany.elaboraciondeactividadesdelaorganizacion.Modelo.model.venta;
 import com.mycompany.elaboraciondeactividadesdelaorganizacion.Modelo.service.ComplementosdeCompletado.Complementodeinterfaceivairpf;
@@ -45,22 +47,26 @@ public class AccionDeVenta1 extends javax.swing.JFrame implements interfasereali
         tablaVentaMouseClicked();
         verventas();
         verproducto();
-        versecretario();
+
         verfactura();
-   
+        /*/Manejo de errores----------------------*/
+        ((javax.swing.text.AbstractDocument) InIDVenta.getDocument()).setDocumentFilter(new ExepcionDeNumerosConcreto("Seccion de ID venta", Mensaje));
+        ((javax.swing.text.AbstractDocument) InIDProducto.getDocument()).setDocumentFilter(new ExepcionDeNumerosConcreto("Seccion e ID producto", Mensaje));
+        ((javax.swing.text.AbstractDocument) InCantidad.getDocument()).setDocumentFilter(new ExepcionDeNumerosConcreto("Seccion de cantidad", Mensaje));
+        ((javax.swing.text.AbstractDocument) InEstado.getDocument()).setDocumentFilter(new ExceptionUnNumero("Seccion de estado", Mensaje));
+        ((javax.swing.text.AbstractDocument) InIDSecretario.getDocument()).setDocumentFilter(new ExepcionDeNumerosConcreto("Seccion de id de secretario", Mensaje));
+        /*--------------------------------------- */
 
     }
-    
-    
-    public void granactualizacion(){
-   
+
+    public void granactualizacion() {
+
         verventas();
-       
-       
-    
+
     }
-    
-private LocalDate fecha = LocalDate.now();
+
+    private LocalDate fecha = LocalDate.now();
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -111,7 +117,6 @@ private LocalDate fecha = LocalDate.now();
         jLabel14 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jPanel1 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -283,13 +288,6 @@ private LocalDate fecha = LocalDate.now();
                 .addGap(25, 25, 25)
                 .addGroup(ProductoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(ProductoLayout.createSequentialGroup()
-                        .addComponent(jLabel6)
-                        .addGap(61, 61, 61)
-                        .addComponent(jScrollPane8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(79, 79, 79)
-                        .addComponent(jLabel14)
-                        .addContainerGap())
-                    .addGroup(ProductoLayout.createSequentialGroup()
                         .addGroup(ProductoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jButton3)
                             .addComponent(jButton1)
@@ -323,23 +321,35 @@ private LocalDate fecha = LocalDate.now();
                                                     .addComponent(InIDSecretario, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE)
                                                     .addComponent(InEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE))
                                                 .addGap(101, 101, 101)
-                                                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 634, Short.MAX_VALUE))))
+                                                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 657, Short.MAX_VALUE))))
                                     .addGroup(ProductoLayout.createSequentialGroup()
                                         .addGap(144, 144, 144)
                                         .addGroup(ProductoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                             .addComponent(jButton4)
                                             .addComponent(jButton2))))
-                                .addContainerGap())))))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ProductoLayout.createSequentialGroup()
-                .addGap(143, 143, 143)
-                .addComponent(jButton5)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(ProductoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel13)
-                    .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 610, Short.MAX_VALUE)
-                    .addComponent(jScrollPane6)
-                    .addComponent(jScrollPane7))
-                .addGap(40, 40, 40))
+                                .addContainerGap())))
+                    .addGroup(ProductoLayout.createSequentialGroup()
+                        .addGroup(ProductoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(ProductoLayout.createSequentialGroup()
+                                .addGap(118, 118, 118)
+                                .addComponent(jButton5))
+                            .addGroup(ProductoLayout.createSequentialGroup()
+                                .addComponent(jLabel6)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jScrollPane8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(ProductoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ProductoLayout.createSequentialGroup()
+                                .addGroup(ProductoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jLabel13)
+                                    .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 610, Short.MAX_VALUE)
+                                    .addComponent(jScrollPane6)
+                                    .addComponent(jScrollPane7))
+                                .addGap(40, 40, 40))
+                            .addGroup(ProductoLayout.createSequentialGroup()
+                                .addGap(128, 128, 128)
+                                .addComponent(jLabel14)
+                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))))
             .addGroup(ProductoLayout.createSequentialGroup()
                 .addGroup(ProductoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(ProductoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
@@ -422,12 +432,6 @@ private LocalDate fecha = LocalDate.now();
                 .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(ProductoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(ProductoLayout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(jLabel6))
-                    .addGroup(ProductoLayout.createSequentialGroup()
-                        .addGap(8, 8, 8)
-                        .addComponent(jScrollPane8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(ProductoLayout.createSequentialGroup()
                         .addGap(44, 44, 44)
                         .addComponent(jLabel14)
                         .addGap(18, 18, 18)
@@ -435,32 +439,24 @@ private LocalDate fecha = LocalDate.now();
                         .addGap(201, 201, 201)
                         .addGroup(ProductoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel10, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel12, javax.swing.GroupLayout.Alignment.TRAILING))))
+                            .addComponent(jLabel12, javax.swing.GroupLayout.Alignment.TRAILING)))
+                    .addGroup(ProductoLayout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addGroup(ProductoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel6))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jScrollPane1.setViewportView(Producto);
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 642, Short.MAX_VALUE)
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 617, Short.MAX_VALUE)
-        );
-
-        jScrollPane2.setViewportView(jPanel1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(21, 21, 21)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(68, 68, 68)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 574, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -469,12 +465,10 @@ private LocalDate fecha = LocalDate.now();
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(21, 21, 21)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 989, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 916, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(216, Short.MAX_VALUE))
         );
 
         pack();
@@ -489,11 +483,10 @@ private LocalDate fecha = LocalDate.now();
         ms.setVisible(true);
         AccionDeVenta1.this.dispose();
 
-
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-    InCantidad.setText("");
+        InCantidad.setText("");
         InEstado.setText("");
         InIDCliente.setText("");
         InIDProducto.setText("");
@@ -510,8 +503,9 @@ private LocalDate fecha = LocalDate.now();
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-       eliminarventa();
+        eliminarventa();
     }//GEN-LAST:event_jButton3ActionPerformed
+
     public void tablaVentaMouseClicked() {
         TablaVenta.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
@@ -527,19 +521,32 @@ private LocalDate fecha = LocalDate.now();
                 }
             }
         });
-
+        /*Acciones de ber factura--09/07/2026--ZEP */
         TablaFactura.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 int fila = TablaFactura.getSelectedRow();
+                String idsecretario = "";
+
                 if (fila >= 0 && TablaFactura.getRowCount() > 0) {
                     InCantidad.setText(TablaFactura.getValueAt(fila, 2).toString());
                     InIDSecretario.setText(TablaFactura.getValueAt(fila, 8).toString());
+                    //agregado
+                    idsecretario = TablaFactura.getValueAt(fila, 8).toString();
                 }
+
+                /* ----*/
+                int idesecrtearionum = 0;
+                DeStringaInt dai = new DeStringaInt();
+                idesecrtearionum = dai.Tranformacion(idsecretario);
+                List<dtosecretario> lista1 = verventaobject.EntregarComplementoSecretario();
+                List<dtosecretario> lista2 = verventaobject.buscarsecretario(idsecretario, lista1);
+                cargarsecretario1(lista2);
+                /*--- */
             }
         });
-   
-      TablaVenta.addMouseListener(
+
+        TablaVenta.addMouseListener(
                 new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -557,14 +564,13 @@ private LocalDate fecha = LocalDate.now();
         }
         );
         String textomensaje = Mensaje.getText();
-        Mensaje.setText(
-                textomensaje + "Tabla de clientes se actualizada.");
-    
+        Mensaje.setText( "\n"+
+                textomensaje + " Tabla de clientes se actualizada.");
+
     }
     /**
      * @param args the command line arguments
      */
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField InCantidad;
@@ -600,7 +606,6 @@ private LocalDate fecha = LocalDate.now();
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
@@ -629,128 +634,127 @@ private LocalDate fecha = LocalDate.now();
                 dtov.getC().getEstado()
             });
         }
-        Mensaje.setText("Tabla de ventas actualizada.");
+        String listat = Mensaje.getText();
+        Mensaje.setText("\n"+listat+" Tabla de ventas actualizada.");
 
     }
     private dtoventa ventadto = new dtoventa();
-private dtofactura facturadto = new dtofactura();
+    private dtofactura facturadto = new dtofactura();
 
-private int catidad;
+    private int catidad;
+
     @Override
     public void crearventas() {
-         DateTimeFormatter formateador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-   venta v = new venta();
-   DeStringaInt di = new DeStringaInt();
-   DeStringaDouble sd = new DeStringaDouble();
-   v.setIdVenta( di.Tranformacion(InIDVenta.getText()));
-    v.setIdCliente(InIDCliente.getText());
-    v.setIdProducto(InIDProducto.getText());
-    v.setValorAPagar(sd.Tranformacion(InCantidad.getText())*preciofijo);
-    v.setFechaVenta(this.fecha.format(formateador));
-v.setEstado(1);
-String textomensaje = Mensaje.getText();
-Mensaje.setText(textomensaje+"\n Se cargo la venta");
-double total = sd.Tranformacion(InCantidad.getText())*preciofijo;
-ventadto.setC(v);
-crearventaobjeto.regusitrar(ventadto);
-this.catidad = di.Tranformacion(InCantidad.getText());
-factura f = new factura();
-f.setIdFactura(1);
-f.setIdVenta(di.Tranformacion(InIDVenta.getText()));
-f.setCantidad(di.Tranformacion(InCantidad.getText()));
-f.setSubTotal(total*IVA);
-f.setFecha(this.fecha.format(formateador));
-f.setCorreo("Null");
-f.setIva(IVA);
-f.setIrpf(IRPF);
-f.setIdSecretario(InIDSecretario.getText());
-facturadto.setC(f);
-crearfacturaobjeto.regusitrar(facturadto);
- textomensaje = Mensaje.getText();
-Mensaje.setText(textomensaje+"\n Se cargo la factura /(Complemento de venta)/");
+        DateTimeFormatter formateador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        venta v = new venta();
+        DeStringaInt di = new DeStringaInt();
+        DeStringaDouble sd = new DeStringaDouble();
+        v.setIdVenta(di.Tranformacion(InIDVenta.getText()));
+        v.setIdCliente(InIDCliente.getText());
+        v.setIdProducto(InIDProducto.getText());
+        v.setValorAPagar(sd.Tranformacion(InCantidad.getText()) * preciofijo);
+        v.setFechaVenta(this.fecha.format(formateador));
+        v.setEstado(1);
+        String textomensaje = Mensaje.getText();
+        Mensaje.setText(textomensaje + "\n Se cargo la venta");
+        double total = sd.Tranformacion(InCantidad.getText()) * preciofijo;
+        ventadto.setC(v);
+        crearventaobjeto.regusitrar(ventadto);
+        this.catidad = di.Tranformacion(InCantidad.getText());
+        factura f = new factura();
+        f.setIdFactura(1);
+        f.setIdVenta(di.Tranformacion(InIDVenta.getText()));
+        f.setCantidad(di.Tranformacion(InCantidad.getText()));
+        f.setSubTotal(total * IVA);
+        f.setFecha(this.fecha.format(formateador));
+        f.setCorreo("Null");
+        f.setIva(IVA);
+        f.setIrpf(IRPF);
+        f.setIdSecretario(InIDSecretario.getText());
+        facturadto.setC(f);
+        crearfacturaobjeto.regusitrar(facturadto);
+        textomensaje = Mensaje.getText();
+        Mensaje.setText("\n"+textomensaje + "\n Se cargo la factura /(Complemento de venta)/");
         actualizarcantidadproducto(catidad, v.getIdProducto());
-    granactualizacion();
-    
+        granactualizacion();
+
     }
 
     @Override
     public void actualizarventa() {
-         DateTimeFormatter formateador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-   venta v = new venta();
-   DeStringaInt di = new DeStringaInt();
-   DeStringaDouble sd = new DeStringaDouble();
-   v.setIdVenta( di.Tranformacion(InIDVenta.getText()));
-    v.setIdCliente(InIDCliente.getText());
-    v.setIdProducto(InIDProducto.getText());
-    v.setValorAPagar(sd.Tranformacion(InCantidad.getText())*preciofijo);
-    v.setFechaVenta(this.fecha.format(formateador));
-v.setEstado(1);
-String textomensaje = Mensaje.getText();
-Mensaje.setText(textomensaje+"\n Se actualizo la venta");
-double total = sd.Tranformacion(InCantidad.getText())*preciofijo;
-ventadto.setC(v);
-actualizarventaobject.actualizardato(ventadto);
-factura f = new factura();
-f.setIdFactura(1);
-f.setIdVenta(di.Tranformacion(InIDVenta.getText()));
-f.setCantidad(di.Tranformacion(InCantidad.getText()));
-f.setSubTotal(total*IVA);
-f.setFecha(this.fecha.format(formateador));
-f.setCorreo("Null");
-f.setIva(IVA);
-f.setIrpf(IRPF);
-f.setIdSecretario(InIDSecretario.getText());
-facturadto.setC(f);
-actualizarfacturaobject.actualizardato(facturadto);
- textomensaje = Mensaje.getText();
-Mensaje.setText(textomensaje+"\n Se actualizo la factura /(Complemento de venta)/");
-       granactualizacion();
-    
-    
+        DateTimeFormatter formateador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        venta v = new venta();
+        DeStringaInt di = new DeStringaInt();
+        DeStringaDouble sd = new DeStringaDouble();
+        v.setIdVenta(di.Tranformacion(InIDVenta.getText()));
+        v.setIdCliente(InIDCliente.getText());
+        v.setIdProducto(InIDProducto.getText());
+        v.setValorAPagar(sd.Tranformacion(InCantidad.getText()) * preciofijo);
+        v.setFechaVenta(this.fecha.format(formateador));
+        v.setEstado(1);
+        String textomensaje = Mensaje.getText();
+        Mensaje.setText(textomensaje + "\n Se actualizo la venta");
+        double total = sd.Tranformacion(InCantidad.getText()) * preciofijo;
+        ventadto.setC(v);
+        actualizarventaobject.actualizardato(ventadto);
+        factura f = new factura();
+        f.setIdFactura(1);
+        f.setIdVenta(di.Tranformacion(InIDVenta.getText()));
+        f.setCantidad(di.Tranformacion(InCantidad.getText()));
+        f.setSubTotal(total * IVA);
+        f.setFecha(this.fecha.format(formateador));
+        f.setCorreo("Null");
+        f.setIva(IVA);
+        f.setIrpf(IRPF);
+        f.setIdSecretario(InIDSecretario.getText());
+        facturadto.setC(f);
+        actualizarfacturaobject.actualizardato(facturadto);
+        textomensaje = Mensaje.getText();
+        Mensaje.setText("\n"+textomensaje + "\n Se actualizo la factura /(Complemento de venta)/");
+        granactualizacion();
+
     }
 
     @Override
     public void eliminarventa() {
-         DeStringaInt di = new DeStringaInt();
-   DeStringaDouble sd = new DeStringaDouble();
-   
-factura f = new factura();
-f.setIdFactura(idfacturageneral);
-f.setIdVenta(0);
-f.setCantidad(0);
-f.setSubTotal(0);
-f.setFecha("");
-f.setCorreo("Null");
-f.setIva(IVA);
-f.setIrpf(IRPF);
-f.setIdSecretario("");
-facturadto.setC(f);
-eliminarfacturaobject.eliminardato(facturadto);
+        DeStringaInt di = new DeStringaInt();
+        DeStringaDouble sd = new DeStringaDouble();
 
-String  textomensaje = Mensaje.getText();
-Mensaje.setText(textomensaje+"\n Se elimino la factura /(Complemento de venta)/");  
+        factura f = new factura();
+        f.setIdFactura(idfacturageneral);
+        f.setIdVenta(0);
+        f.setCantidad(0);
+        f.setSubTotal(0);
+        f.setFecha("");
+        f.setCorreo("Null");
+        f.setIva(IVA);
+        f.setIrpf(IRPF);
+        f.setIdSecretario("");
+        facturadto.setC(f);
+        eliminarfacturaobject.eliminardato(facturadto);
 
+        String textomensaje = Mensaje.getText();
+        Mensaje.setText("\n"+textomensaje + "\n Se elimino la factura /(Complemento de venta)/");
 
+        DateTimeFormatter formateador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        venta v = new venta();
 
-DateTimeFormatter formateador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-   venta v = new venta();
-  
-   v.setIdVenta( di.Tranformacion(InIDVenta.getText()));
-    v.setIdCliente("");
-    v.setIdProducto("");
-    v.setValorAPagar(0);
-    v.setFechaVenta("");
-v.setEstado(1);
- textomensaje = Mensaje.getText();
-Mensaje.setText(textomensaje+"\n Se cargo la venta");
+        v.setIdVenta(di.Tranformacion(InIDVenta.getText()));
+        v.setIdCliente("");
+        v.setIdProducto("");
+        v.setValorAPagar(0);
+        v.setFechaVenta("");
+        v.setEstado(1);
+        textomensaje = Mensaje.getText();
+        Mensaje.setText(textomensaje + "\n Se cargo la venta");
 
-ventadto.setC(v);
-eliminarventaobject.eliminardato(ventadto);
-       granactualizacion();
-    
-    
+        ventadto.setC(v);
+        eliminarventaobject.eliminardato(ventadto);
+        granactualizacion();
+
     }
-private int idfacturageneral;
+    private int idfacturageneral;
+
     public void cargartablafactura(List<dtofactura> lista2) {
         DefaultTableModel modelo = (DefaultTableModel) TablaFactura.getModel();
         String[] columnas = {"idFactura", "idVenta", "cantidad", "sub Total", "fecha", "coreo", "IVA", "IRPF", "idSecretario"};
@@ -761,7 +765,7 @@ private int idfacturageneral;
         List<dtofactura> lista = lista2;
 
         for (dtofactura dtof : lista) {
-            this.idfacturageneral=dtof.getC().getIdFactura();
+            this.idfacturageneral = dtof.getC().getIdFactura();
             modelo.addRow(new Object[]{
                 dtof.getC().getIdFactura(),
                 dtof.getC().getIdVenta(),
@@ -774,11 +778,12 @@ private int idfacturageneral;
                 dtof.getC().getIdSecretario()
             });
         }
-        Mensaje.setText("Tabla de facturas actualizada.");
-   granactualizacion();
+        String listat = Mensaje.getText();
+        Mensaje.setText("\n"+listat+" Tabla de facturas actualizada.");
+        granactualizacion();
     }
 
-    public void verproducto() {
+    public void verproducto() { 
         TablaVenta.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -796,9 +801,10 @@ private int idfacturageneral;
                 CargarTablaProducto(listafactura2);
             }
         });
-  
+
     }
 
+    /*--------- */
     public void versecretario() {
         TablaFactura.addMouseListener(
                 new java.awt.event.MouseAdapter() {
@@ -840,11 +846,12 @@ private int idfacturageneral;
             }
             );
         }
-
-        Mensaje.setText(
-                "Tabla de productos actualizada.");
+String listat = Mensaje.getText();
+        Mensaje.setText("\n"+listat+
+                " Tabla de productos actualizada.");
     }
-private double preciofijo;
+    private double preciofijo;
+
     public void verfactura() {
         TablaVenta.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
@@ -881,7 +888,8 @@ private double preciofijo;
             });
 
         }
-
+String listat = Mensaje.getText();
+Mensaje.setText("\n"+listat+" Se cargo cliente");
     }
 
     @Override
@@ -903,7 +911,7 @@ private double preciofijo;
 
         }
         String textomensaje = Mensaje.getText();
-        Mensaje.setText(textomensaje + " secretario creado");
+        Mensaje.setText("\n"+textomensaje + " secretario creado");
     }
 
     @Override
@@ -922,7 +930,7 @@ private double preciofijo;
     }
 
     public void vercliente() {
-          
+
         TablaVenta.addMouseListener(
                 new java.awt.event.MouseAdapter() {
             @Override
@@ -941,22 +949,23 @@ private double preciofijo;
         }
         );
         String textomensaje = Mensaje.getText();
-        Mensaje.setText(
+        Mensaje.setText("\n"+
                 textomensaje + "Tabla de clientes se actualizada.");
     }
 
-    public void actualizarcantidadproducto(int cantidadrestada, String ID){
-    List<dtoproducto> lista1 = verventaobject.EntregarComplementoproducto();
-    List<dtoproducto> lista2 = verventaobject.buscarproducto(ID, lista1);
-    dtoproducto productoaactualizar = new dtoproducto();
-    for(dtoproducto dtop : lista2){
-        int CantidadBase = dtop.getC().getCantidad();
-    dtop.getC().setCantidad(CantidadBase - cantidadrestada);
-        productoaactualizar = dtop;
-        
-    }
+    public void actualizarcantidadproducto(int cantidadrestada, String ID) {
+        List<dtoproducto> lista1 = verventaobject.EntregarComplementoproducto();
+        List<dtoproducto> lista2 = verventaobject.buscarproducto(ID, lista1);
+        dtoproducto productoaactualizar = new dtoproducto();
+        for (dtoproducto dtop : lista2) {
+            int CantidadBase = dtop.getC().getCantidad();
+            dtop.getC().setCantidad(CantidadBase - cantidadrestada);
+            productoaactualizar = dtop;
+
+        }
         actualizarproducto actp = new actualizarproducto();
-    actp.actualizardato(productoaactualizar);
-        
-    }    
+        actp.actualizardato(productoaactualizar);
+String listat = Mensaje.getText();
+Mensaje.setText("\n"+listat+" se actualizo producto");
+    }
 }
